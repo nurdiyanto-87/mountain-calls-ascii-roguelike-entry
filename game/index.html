@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When the Mountain Calls — ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0b1020; color:#e8ecf8; font-family:ui-monospace,Menlo,Consolas,monospace; }
+  #wrap { width:1280px; height:800px; margin:0 auto; padding:10px 18px; position:relative;
+          background:radial-gradient(900px 500px at 30% 0%, #16204a 0%, #0b1020 60%); }
+  h1 { margin:0; font-size:30px; letter-spacing:2px; color:#ffd76a; }
+  h1 .sub { font-size:15px; color:#9fb4e8; letter-spacing:1px; }
+  #cols { display:flex; gap:18px; margin-top:10px; }
+  #mapbox { background:#070b18; border:2px solid #33477f; border-radius:10px; padding:10px 12px; }
+  #map { margin:0; font-size:17.5px; line-height:19px; letter-spacing:1px; white-space:pre; }
+  #legend { margin-top:8px; font-size:13.5px; color:#b9c6ee; line-height:1.5; }
+  #panel { flex:1; display:flex; flex-direction:column; gap:7px; font-size:15px; line-height:1.45; }
+  .card { background:#101833; border:1.5px solid #33477f; border-radius:10px; padding:8px 12px; }
+  #seed { color:#ffd76a; font-weight:bold; font-size:19px; }
+  #region { font-weight:bold; position:relative; min-height:58px; }
+  .minimap { position:absolute; right:2px; top:0; line-height:1.15; text-align:center; }
+  .mini { display:inline-block; width:24px; height:24px; line-height:24px; margin:1px;
+          border:1px solid #44588f; border-radius:4px; color:#8fa3d9; font-size:14px; }
+  .mini.here { background:#ffd76a; color:#141414; font-weight:bold; }
+  .mini.questreg { border-color:#ff9d5c; color:#ffb27a; }
+  .phase { font-weight:bold; font-size:18px; }
+  .phase.climb { color:#7ee2a8; } .phase.return { color:#ffb27a; }
+  .phase.won { color:#ffd76a; } .phase.dead { color:#ff7a7a; }
+  .clue { color:#ffe9a8; }
+  .bar.hp { color:#ff8a8a; } .bar.st { color:#7ee2a8; }
+  .gearline { color:#a8f0c8; }
+  .dim { color:#8fa3d9; }
+  .encounter.live { border-color:#ff9d5c; background:#2a1a12; }
+  .choice { color:#ffd76a; font-weight:bold; }
+  .windup { color:#ff7a7a; }
+  #log { color:#cfe0ff; min-height:66px; font-size:13.5px; }
+  #controls { font-size:14.5px; color:#9fb4e8; }
+  #credit { font-size:13.5px; color:#7d90c4; font-style:italic; }
+  /* map glyphs */
+  .player { color:#ffffff; background:#b8860b; font-weight:bold; border-radius:3px; }
+  .floor { color:#3d4c7d; } .snow { color:#dfeaff; } .door { color:#ffd76a; font-weight:bold; }
+  .exit { color:#7ee2a8; font-weight:bold; } .objective { color:#ffb27a; font-weight:bold; }
+  .gear { color:#a8f0c8; font-weight:bold; }
+  .foe { color:#ff8a8a; font-weight:bold; } .beast { color:#ff4d4d; font-weight:bold; }
+  .windup { color:#ffffff; background:#a11; font-weight:bold; }
+  .pine { color:#3fae6a; } .scree { color:#b08d57; } .pillar { color:#c9a8ff; }
+  .rock { color:#7d90c4; } .bones { color:#d8d2b8; } .peak { color:#eef3ff; }
+  .ice { color:#8fe3ff; } .chasm { color:#ff9d5c; } .dark { color:#5a4a8a; } .curse { color:#e08aff; }
+  .outcome { display:none; position:absolute; left:50%; top:46%; transform:translate(-50%,-50%);
+             width:760px; padding:26px 34px; border-radius:14px; font-size:19px; line-height:1.65;
+             background:rgba(8,12,28,.96); border:3px solid #ffd76a; text-align:center;
+             box-shadow:0 0 60px rgba(0,0,0,.8); }
+  .outcome.show { display:block; }
+  .outcome.dead { border-color:#ff7a7a; }
+  .outcome-title { font-size:32px; font-weight:bold; letter-spacing:1px; color:#ffd76a; margin-bottom:8px; }
+  .outcome.dead .outcome-title { color:#ff7a7a; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>WHEN THE MOUNTAIN CALLS <span class="sub">— an ASCII roguelike · nine regions · one quest · gear gates the danger</span></h1>
+  <div id="cols">
+    <div id="mapbox">
+      <pre id="map"></pre>
+      <div id="legend">@ you · &lt; exit home · * quest · + door · c/r/l/w/b gear<br>
+      ~ ice (crampons) · : chasm (rope) · , dark (lantern) · % curse (ward) · " storm snow</div>
+    </div>
+    <div id="panel">
+      <div class="card"><span id="seed"></span><div id="region"></div><div id="phase" class="phase"></div></div>
+      <div class="card" id="quest"></div>
+      <div class="card" id="vitals"></div>
+      <div class="card" id="gear"></div>
+      <div class="card encounter" id="encounter"></div>
+      <div class="card" id="log"></div>
+      <div id="controls"></div>
+      <div id="credit"></div>
+    </div>
+  </div>
+  <div class="outcome" id="outcome"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
